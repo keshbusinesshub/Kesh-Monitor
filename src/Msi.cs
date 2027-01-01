@@ -24,9 +24,14 @@ namespace Kesh
                 File.Copy(Path.Combine(folder, "KeshClient.exe"), exe);
                 File.Copy(Path.Combine(folder, "client.cfg"), cfg);
                 MakeCab(work);
+                string icon = Path.Combine(work, "kesh.ico");
+                using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("kesh.ico"))
+                using (FileStream f = File.Create(icon)) s.CopyTo(f);
                 using (Db db = new Db(msi, true))
                 {
                     Fill(db, new FileInfo(exe).Length, new FileInfo(cfg).Length, FileVersionInfo.GetVersionInfo(exe).FileVersion);
+                    db.Run("CREATE TABLE `Icon` (`Name` CHAR(72) NOT NULL, `Data` OBJECT NOT NULL PRIMARY KEY `Name`)");
+                    db.Stream("INSERT INTO `Icon` (`Name`, `Data`) VALUES (?, ?)", "kesh.ico", icon);
                     db.Stream("INSERT INTO `_Streams` (`Name`, `Data`) VALUES (?, ?)", "kesh.cab", Path.Combine(work, "kesh.cab"));
                     db.Summary();
                     db.Commit();
@@ -65,6 +70,7 @@ namespace Kesh
                 new string[] { "UpgradeCode", UpgradeCode },
                 new string[] { "ALLUSERS", "1" },
                 new string[] { "ARPNOMODIFY", "1" },
+                new string[] { "ARPPRODUCTICON", "kesh.ico" },           // the logo under Installed apps
                 new string[] { "ARPCOMMENTS", "Screen monitoring, messages and updates by Kesh Security. A notice stays on the screen." },
                 new string[] { "REINSTALLMODE", "amus" },                // client.cfg must always be replaced
                 new string[] { "MSIRESTARTMANAGERCONTROL", "Disable" },  // the client is stopped below

@@ -803,7 +803,7 @@ namespace Kesh
             {
                 k.SetValue("DisplayName", "Kesh Monitor Client");
                 k.SetValue("Publisher", "Kesh Security");
-                k.SetValue("DisplayVersion", "1.6.0");
+                k.SetValue("DisplayVersion", Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
                 k.SetValue("DisplayIcon", Exe);
                 k.SetValue("InstallLocation", Dir);
                 k.SetValue("UninstallString", "\"" + Exe + "\" /uninstall");
