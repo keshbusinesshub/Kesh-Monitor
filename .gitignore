@@ -1,0 +1,13 @@
+# Private: the key that lets a PC join, and test passwords
+Kesh Client Setup/
+client.cfg
+*.msi
+test-login.txt
+*.dat
+*.pub
+
+# Made by build.ps1
+dist/
+obj/
+
+*.log
